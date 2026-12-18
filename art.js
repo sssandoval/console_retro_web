@@ -97,10 +97,10 @@ const FOTOS = {
   "pag": "https://commons.wikimedia.org/wiki/File:PSP-2000-trans.png"
  },
  "psx": {
-  "arq": "PlayStation-SCPH-1000-with-Controller.png",
-  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/500px-PlayStation-SCPH-1000-with-Controller.png",
-  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/960px-PlayStation-SCPH-1000-with-Controller.png",
-  "pag": "https://commons.wikimedia.org/wiki/File:PlayStation-SCPH-1000-with-Controller.png"
+  "arq": "PSX-Console-wController.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/PSX-Console-wController.jpg/500px-PSX-Console-wController.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/PSX-Console-wController.jpg/960px-PSX-Console-wController.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg"
  },
  "n64": {
   "arq": "N64-Console-Set.jpg",
