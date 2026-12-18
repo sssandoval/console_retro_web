@@ -7,11 +7,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div id="app">
   <header id="topbar">
-    <div class="logo">RETRO<span>CONSOLE</span></div>
-    <div id="titulo-tela">Sistemas</div>
-    <div id="relogio"></div>
+    <div class="logo"><span class="logo-dot"></span>RETRO<b>CONSOLE</b></div>
+    <nav id="trilha"><span id="titulo-tela">Sistemas</span></nav>
+    <div id="status">
+      <span id="pad" class="pad"><i></i><em>Sem controle</em></span>
+      <span id="relogio"></span>
+    </div>
   </header>
 
   <!-- HOME -->
@@ -20,6 +24,7 @@
     <div id="home-info">
       <h2 id="home-nome"></h2>
       <p id="home-desc"></p>
+      <div id="home-chips"><span id="home-count" class="chip"></span><span id="home-ext" class="chip"></span></div>
     </div>
   </main>
 
@@ -27,16 +32,23 @@
   <main id="view-sistema" class="view">
     <div class="painel">
       <div class="painel-topo">
-        <h2 id="sis-nome"></h2>
+        <div class="titulo-bloco">
+          <div id="sis-icone" class="mini-icone"></div>
+          <div><h2 id="sis-nome"></h2><small id="sis-contagem"></small></div>
+        </div>
         <div class="acoes">
-          <label class="btn">Escolher jogo<input id="in-arquivo" type="file" hidden></label>
+          <label class="btn primario">+ Escolher jogo<input id="in-arquivo" type="file" hidden></label>
           <label class="btn">Escolher pasta<input id="in-pasta" type="file" webkitdirectory multiple hidden></label>
         </div>
       </div>
       <p id="sis-aviso" class="aviso"></p>
-      <input id="busca" type="search" placeholder="Buscar na lista..." autocomplete="off">
-      <ul id="lista-jogos"></ul>
-      <p id="sis-vazio" class="vazio">Nenhum jogo carregado. Escolha um arquivo, uma pasta ou arraste aqui.<br>Os arquivos ficam só no seu navegador, nada é enviado.</p>
+      <input id="busca" type="search" placeholder="Buscar..." autocomplete="off">
+      <ul id="lista-jogos" class="grade"></ul>
+      <div id="sis-vazio" class="vazio">
+        <div class="vazio-icone">⬇</div>
+        <p>Nenhum jogo carregado</p>
+        <small>Escolha um arquivo ou uma pasta, ou arraste aqui.<br>Os arquivos ficam só no seu navegador e nada é enviado.</small>
+      </div>
     </div>
   </main>
 
@@ -44,14 +56,17 @@
   <main id="view-ports" class="view">
     <div class="painel">
       <div class="painel-topo">
-        <h2>Ports</h2>
+        <div class="titulo-bloco">
+          <div class="mini-icone" style="--c:#0f8f8f">PORT</div>
+          <div><h2>Ports</h2><small>jogos com versão web</small></div>
+        </div>
       </div>
       <p class="aviso" id="ports-aviso">Os ports do R36S são programas nativos de Linux ARM e não rodam no navegador. Aqui entram ports que existem em versão web (HTML5 ou WebAssembly): coloque a pasta do jogo em <code>ports/</code> e liste em <code>ports/ports.json</code>, ou adicione um atalho para um link.</p>
-      <ul id="lista-ports"></ul>
+      <ul id="lista-ports" class="grade"></ul>
       <form id="form-atalho">
         <input id="atalho-nome" placeholder="Nome do atalho" required>
         <input id="atalho-url" type="url" placeholder="https://..." required>
-        <button class="btn" type="submit">Adicionar atalho</button>
+        <button class="btn primario" type="submit">Adicionar atalho</button>
       </form>
     </div>
   </main>
@@ -59,20 +74,21 @@
   <!-- JOGANDO -->
   <main id="view-player" class="view">
     <div id="player-barra">
-      <button id="btn-sair" class="btn">◀ Sair do jogo (Esc)</button>
+      <button id="btn-sair" class="btn">◀ Sair</button>
       <span id="player-titulo"></span>
-      <span class="dica">No controle: SELECT + START sai</span>
+      <span class="dica">SELECT + START ou Esc para sair</span>
     </div>
     <iframe id="quadro" allow="autoplay; gamepad; fullscreen; cross-origin-isolated" allowfullscreen></iframe>
   </main>
 
   <footer id="rodape">
-    <span><b>◀ ▶ ▲ ▼</b> navegar</span>
-    <span><b>Enter / A</b> abrir</span>
-    <span><b>Esc / B</b> voltar</span>
+    <span><i class="g g-dir">◀▶</i> Navegar</span>
+    <span><i class="g g-x">✕</i> Abrir <small>(Enter / A)</small></span>
+    <span><i class="g g-o">◯</i> Voltar <small>(Esc / B)</small></span>
+    <span><i class="g g-m">M</i> Som</span>
   </footer>
 </div>
-<div id="drop">Solte o jogo aqui</div>
+<div id="drop"><div>Solte o jogo aqui</div></div>
 <script src="app.js"></script>
 </body>
 </html>
