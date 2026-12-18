@@ -1,0 +1,7 @@
+[
+  {
+    "nome": "Snake (demo incluída)",
+    "caminho": "ports/snake/index.html",
+    "descricao": "exemplo de port web; setas ou direcional"
+  }
+]

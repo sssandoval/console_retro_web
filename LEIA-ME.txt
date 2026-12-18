@@ -1,0 +1,39 @@
+RETROCONSOLE WEB
+================
+Um "console retrô" que roda no navegador, com a mesma ideia do menu do R36S.
+
+COMO USAR (Windows)
+1. Instale o Python (python.org), marcando "Add Python to PATH". Só precisa fazer isso uma vez.
+2. Descompacte esta pasta e dê dois cliques em Iniciar.bat.
+3. O navegador abre em http://localhost:8080 . Deixe a janela preta aberta enquanto joga.
+
+Por que precisa do Iniciar.bat? O emulador de PSP exige cabeçalhos de segurança
+(COOP/COEP) que um arquivo aberto direto do disco não tem. O serve.py envia esses cabeçalhos.
+
+JOGOS
+- Escolha um sistema, depois "Escolher jogo" (um arquivo), "Escolher pasta" (a pasta inteira)
+  ou arraste o arquivo para a janela.
+- Os arquivos ficam só no seu navegador. Nada é enviado para servidor, e o site não traz nenhum jogo.
+- Use só jogos que você tem o direito de usar (por exemplo, backups dos seus próprios).
+- PS1: prefira .chd, .pbp, .iso ou um .zip. Para .cue + .bin separados, compacte tudo num .zip.
+- Arcade: o .zip precisa ser o set correto do jogo, sem descompactar.
+
+CONTROLES
+- Menu: setas, Enter e Esc, ou o direcional e os botões A/B de um controle.
+- Dentro do jogo: o menu do emulador (barra embaixo) tem controles, save states e configurações.
+- SELECT + START no controle, ou o botão "Sair", volta ao menu.
+
+PORTS
+- Os ports do R36S são programas nativos de Linux ARM e NÃO rodam no navegador.
+- A aba Ports mostra jogos que têm versão web (HTML5 ou WebAssembly).
+  Para adicionar um: copie a pasta dele para ports/ e acrescente uma linha em ports/ports.json:
+    { "nome": "Meu jogo", "caminho": "ports/meujogo/index.html", "descricao": "texto curto" }
+- Também dá para adicionar atalhos para um link, na própria tela de Ports.
+- Já vem uma demo (Snake) em ports/snake.
+
+SISTEMAS INCLUÍDOS
+PSP, PlayStation, Nintendo 64, Super Nintendo, NES, Game Boy Advance, Game Boy/Color,
+Mega Drive, Arcade (FinalBurn Neo) e PC Engine.
+
+LICENÇAS
+Usa o EmulatorJS (GPL v3) e os núcleos do RetroArch/libretro. Veja ejs/LICENSE-EmulatorJS.txt.

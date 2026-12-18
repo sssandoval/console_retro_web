@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>RetroConsole Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="logo">RETRO<span>CONSOLE</span></div>
+    <div id="titulo-tela">Sistemas</div>
+    <div id="relogio"></div>
+  </header>
+
+  <!-- HOME -->
+  <main id="view-home" class="view ativo">
+    <div id="carrossel" tabindex="-1"></div>
+    <div id="home-info">
+      <h2 id="home-nome"></h2>
+      <p id="home-desc"></p>
+    </div>
+  </main>
+
+  <!-- BIBLIOTECA DE UM SISTEMA -->
+  <main id="view-sistema" class="view">
+    <div class="painel">
+      <div class="painel-topo">
+        <h2 id="sis-nome"></h2>
+        <div class="acoes">
+          <label class="btn">Escolher jogo<input id="in-arquivo" type="file" hidden></label>
+          <label class="btn">Escolher pasta<input id="in-pasta" type="file" webkitdirectory multiple hidden></label>
+        </div>
+      </div>
+      <p id="sis-aviso" class="aviso"></p>
+      <input id="busca" type="search" placeholder="Buscar na lista..." autocomplete="off">
+      <ul id="lista-jogos"></ul>
+      <p id="sis-vazio" class="vazio">Nenhum jogo carregado. Escolha um arquivo, uma pasta ou arraste aqui.<br>Os arquivos ficam só no seu navegador, nada é enviado.</p>
+    </div>
+  </main>
+
+  <!-- PORTS -->
+  <main id="view-ports" class="view">
+    <div class="painel">
+      <div class="painel-topo">
+        <h2>Ports</h2>
+      </div>
+      <p class="aviso" id="ports-aviso">Os ports do R36S são programas nativos de Linux ARM e não rodam no navegador. Aqui entram ports que existem em versão web (HTML5 ou WebAssembly): coloque a pasta do jogo em <code>ports/</code> e liste em <code>ports/ports.json</code>, ou adicione um atalho para um link.</p>
+      <ul id="lista-ports"></ul>
+      <form id="form-atalho">
+        <input id="atalho-nome" placeholder="Nome do atalho" required>
+        <input id="atalho-url" type="url" placeholder="https://..." required>
+        <button class="btn" type="submit">Adicionar atalho</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- JOGANDO -->
+  <main id="view-player" class="view">
+    <div id="player-barra">
+      <button id="btn-sair" class="btn">◀ Sair do jogo (Esc)</button>
+      <span id="player-titulo"></span>
+      <span class="dica">No controle: SELECT + START sai</span>
+    </div>
+    <iframe id="quadro" allow="autoplay; gamepad; fullscreen; cross-origin-isolated" allowfullscreen></iframe>
+  </main>
+
+  <footer id="rodape">
+    <span><b>◀ ▶ ▲ ▼</b> navegar</span>
+    <span><b>Enter / A</b> abrir</span>
+    <span><b>Esc / B</b> voltar</span>
+  </footer>
+</div>
+<div id="drop">Solte o jogo aqui</div>
+<script src="app.js"></script>
+</body>
+</html>

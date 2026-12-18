@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Player</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#fff}
+  #game{width:100%;height:100%}
+  #erro{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="erro">Nenhum jogo carregado. Volte e escolha um jogo.</div>
+<script>
+  const rom = (window.parent && window.parent.__ejsRom) || null;
+  if (!rom) {
+    document.getElementById("erro").style.display = "flex";
+  } else {
+    window.EJS_player = "#game";
+    window.EJS_core = rom.core;
+    window.EJS_gameUrl = rom.url;
+    window.EJS_gameName = rom.name;
+    window.EJS_pathtodata = "ejs/";
+    window.EJS_threads = rom.threads;
+    window.EJS_DEBUG_XX = true;       // usa os arquivos não minificados que estão em ejs/src
+    window.EJS_startOnLoaded = true;
+    window.EJS_color = "#ffb02e";
+    window.EJS_language = "pt-BR";
+    const s = document.createElement("script");
+    s.src = "ejs/loader.js";
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>

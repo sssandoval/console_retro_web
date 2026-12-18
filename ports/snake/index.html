@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Snake</title>
+<style>html,body{margin:0;height:100%;background:#050806;color:#9f9;font-family:monospace;display:flex;align-items:center;justify-content:center;flex-direction:column}canvas{background:#0b140d;border:2px solid #2a4;max-width:96vw;max-height:80vh;image-rendering:pixelated}p{margin:8px;font-size:14px}</style></head>
+<body><canvas id="c" width="320" height="320"></canvas><p id="p">Setas ou direcional para começar. Enter reinicia.</p>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d"),N=20,T=16;
+let s,d,f,pts,fim,parado;
+function novo(){s=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];d={x:1,y:0};pts=0;fim=false;parado=true;comida()}
+function comida(){do{f={x:Math.random()*N|0,y:Math.random()*N|0}}while(s.some(q=>q.x==f.x&&q.y==f.y))}
+function vira(dx,dy){parado=false;if(dx==-d.x&&dy==-d.y)return;d={x:dx,y:dy}}
+addEventListener("keydown",e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){vira(...m);e.preventDefault()}if(e.key=="Enter")novo()});
+let ant=[];
+function pad(){const g=[...navigator.getGamepads()].find(g=>g&&g.connected);if(g){const b=i=>g.buttons[i]&&g.buttons[i].pressed;
+ if(b(14))vira(-1,0);if(b(15))vira(1,0);if(b(12))vira(0,-1);if(b(13))vira(0,1);
+ if(g.axes[0]<-.6)vira(-1,0);if(g.axes[0]>.6)vira(1,0);if(g.axes[1]<-.6)vira(0,-1);if(g.axes[1]>.6)vira(0,1);
+ if((b(0)||b(9))&&!ant[0]&&fim)novo();ant[0]=b(0)||b(9)}}
+function passo(){pad();if(fim||parado)return;const h={x:s[0].x+d.x,y:s[0].y+d.y};
+ if(h.x<0||h.y<0||h.x>=N||h.y>=N||s.some(q=>q.x==h.x&&q.y==h.y)){fim=true;return}
+ s.unshift(h);if(h.x==f.x&&h.y==f.y){pts++;comida()}else s.pop()}
+function desenha(){x.fillStyle="#0b140d";x.fillRect(0,0,320,320);x.fillStyle="#f55";x.fillRect(f.x*T+2,f.y*T+2,T-4,T-4);
+ x.fillStyle="#6f6";s.forEach(q=>x.fillRect(q.x*T+1,q.y*T+1,T-2,T-2));
+ document.getElementById("p").textContent=fim?"Fim! Pontos: "+pts+" — Enter ou A reinicia":"Pontos: "+pts}
+novo();setInterval(()=>{passo();desenha()},110);
+</script></body></html>

@@ -1,0 +1,63 @@
+:root{
+  --bg:#0a0c14; --bg2:#121626; --linha:#252b45; --txt:#e8ebf7; --mudo:#8d95b5; --acento:#ffb02e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);z-index:50}
+#app{display:flex;flex-direction:column;height:100%}
+#topbar{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid var(--linha);background:linear-gradient(#10142a,#0a0c14)}
+.logo{font-weight:800;letter-spacing:.18em;font-size:15px}
+.logo span{color:var(--acento)}
+#titulo-tela{flex:1;color:var(--mudo);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+#relogio{font-variant-numeric:tabular-nums;color:var(--mudo);font-size:14px}
+.view{display:none;flex:1;min-height:0;position:relative}
+.view.ativo{display:flex;flex-direction:column}
+#rodape{display:flex;gap:28px;justify-content:center;padding:10px;border-top:1px solid var(--linha);color:var(--mudo);font-size:12px;background:#0a0c14}
+#rodape b{color:var(--txt);margin-right:4px}
+
+/* carrossel */
+#view-home{justify-content:center}
+#carrossel{display:flex;gap:28px;padding:40px calc(50vw - 105px) 20px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;outline:none}
+#carrossel::-webkit-scrollbar{display:none}
+.tile{flex:0 0 auto;width:210px;height:260px;border-radius:18px;border:2px solid var(--linha);position:relative;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:18px;transition:transform .18s,border-color .18s,box-shadow .18s;
+  background:linear-gradient(160deg,var(--c) 0%,#0c1020 85%);opacity:.65}
+.tile .sigla{position:absolute;top:16px;left:18px;font-size:46px;font-weight:900;letter-spacing:-.03em;opacity:.9}
+.tile .nome{font-size:18px;font-weight:700}
+.tile .sub{font-size:12px;color:#ffffffb0;margin-top:2px}
+.tile.foco{transform:scale(1.14);opacity:1;border-color:var(--acento);box-shadow:0 0 0 3px #ffb02e33,0 18px 40px #000a}
+#home-info{text-align:center;padding:14px 24px 40px;min-height:120px}
+#home-info h2{font-size:26px;letter-spacing:.04em}
+#home-info p{color:var(--mudo);margin-top:8px;max-width:640px;margin-inline:auto;line-height:1.5}
+
+/* painéis */
+.painel{max-width:880px;width:100%;margin:0 auto;padding:26px 24px;display:flex;flex-direction:column;min-height:0;flex:1}
+.painel-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.painel-topo h2{font-size:24px}
+.acoes{display:flex;gap:10px}
+.btn{background:var(--bg2);color:var(--txt);border:1px solid var(--linha);padding:9px 16px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
+.btn:hover,.btn:focus-visible{border-color:var(--acento);outline:none}
+.aviso{background:#ffb02e14;border:1px solid #ffb02e55;color:#ffd58a;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.aviso:empty{display:none}
+code{background:#0006;padding:1px 6px;border-radius:5px}
+#busca,#form-atalho input{background:var(--bg2);border:1px solid var(--linha);color:var(--txt);padding:10px 14px;border-radius:10px;font:inherit;margin-bottom:10px;width:100%}
+#lista-jogos,#lista-ports{list-style:none;overflow-y:auto;flex:1;min-height:0;border:1px solid var(--linha);border-radius:12px;background:#0d1020}
+#lista-jogos li,#lista-ports li{padding:12px 16px;border-bottom:1px solid #1a2038;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+#lista-jogos li.foco,#lista-ports li.foco{background:#ffb02e1f;box-shadow:inset 3px 0 var(--acento)}
+#lista-jogos li small,#lista-ports li small{color:var(--mudo)}
+.vazio{text-align:center;color:var(--mudo);margin:auto;line-height:1.7;padding:30px}
+#form-atalho{display:flex;gap:10px;margin-top:12px}
+#form-atalho input{margin:0}
+
+/* player */
+#view-player{background:#000}
+#player-barra{display:flex;align-items:center;gap:16px;padding:8px 14px;background:#0a0c14;border-bottom:1px solid var(--linha)}
+#player-titulo{flex:1;color:var(--mudo);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dica{color:var(--mudo);font-size:12px}
+#quadro{flex:1;width:100%;border:0;background:#000}
+body.jogando::after{display:none}
+body.jogando #topbar,body.jogando #rodape{display:none}
+
+#drop{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;font-size:28px;z-index:60;border:4px dashed var(--acento)}
+#drop.on{display:flex}
+@media (max-width:640px){.tile{width:160px;height:210px}#form-atalho{flex-direction:column}.dica{display:none}}
