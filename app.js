@@ -96,7 +96,7 @@ SISTEMAS.forEach((s, i) => {
 function s0() { return SISTEMAS[idxHome]; }
 function focoHome() {
   [...car.children].forEach((t, i) => t.classList.toggle("foco", i === idxHome));
-  car.scrollTo({ left: idxHome * 130, behavior: "smooth" });
+  car.scrollTo({ left: idxHome * 124, behavior: "smooth" });
   const hero = $("#hero-arte");
   if (hero.dataset.id !== s0().id) {
     hero.dataset.id = s0().id; hero.innerHTML = arteSistema(s0());
@@ -104,6 +104,7 @@ function focoHome() {
   }
   const s = SISTEMAS[idxHome];
   $("#home-nome").textContent = s.nome;
+  $("#home-idx").textContent = String(idxHome + 1).padStart(2, "0") + " / " + String(SISTEMAS.length).padStart(2, "0");
   $("#home-desc").textContent = s.desc;
   const n = (biblioteca[s.id] || []).length;
   $("#home-count").textContent = s.especial ? "Jogos web" : (n ? n + " jogo(s) carregados" : "Nenhum jogo carregado");

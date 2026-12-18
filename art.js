@@ -1,130 +1,89 @@
 "use strict";
-// Ilustrações originais (formas genéricas) dos sistemas e capas geradas para os jogos.
-// Nenhuma marca, logo ou arte oficial é usada.
+// Ícones em linha (monoline) dos sistemas e capas geradas para os jogos.
+// Formas genéricas e originais: nenhuma marca, logo ou arte oficial é usada.
 
 function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function mix(a, b, t) { const x = hexRgb(a), y = hexRgb(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
-let _uid = 0;
 
-// ---- peças reutilizáveis ----
-function dpad(x, y, s = 1, cor = "#10142a") {
-  const a = 15 * s, b = 44 * s;
-  return `<g fill="${cor}"><rect x="${x - a / 2}" y="${y - b / 2}" width="${a}" height="${b}" rx="${3 * s}"/><rect x="${x - b / 2}" y="${y - a / 2}" width="${b}" height="${a}" rx="${3 * s}"/></g>`;
-}
-function bolinha(x, y, r, cor) { return `<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}"/><circle cx="${x - r * .28}" cy="${y - r * .3}" r="${r * .45}" fill="#fff" opacity=".22"/>`; }
-function pilula(x, y, w = 26, h = 8, cor = "#10142a", rot = 0) { return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${cor}" transform="rotate(${rot} ${x} ${y})"/>`; }
-function corpo(id, d, c1, c2) {
-  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-  <path d="${d}" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>`;
-}
-function rrect(x, y, w, h, r) { return `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`; }
+const L = {
+  cir: (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`,
+  dot: (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" class="f"/>`,
+  rect: (x, y, w, h, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`,
+  pill: (x, y, w = 26, h = 8, rot = 0) => `<rect class="f" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" transform="rotate(${rot} ${x} ${y})"/>`,
+  cruz: (x, y, s = 1) => { const a = 8 * s, b = 24 * s; return `<path d="M${x - a} ${y - b}h${2 * a}v${b - a}h${b - a}v${2 * a}h${-(b - a)}v${b - a}h${-2 * a}v${-(b - a)}h${-(b - a)}v${-2 * a}h${b - a}z"/>`; },
+  p: (d, cls = "") => `<path d="${d}"${cls ? ` class="${cls}"` : ""}/>`
+};
+function rr(x, y, w, h, r) { return `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`; }
+const svg = (inner) => `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="ico">${inner}</svg>`;
 
-// ---- ilustrações por tipo (viewBox 400 x 300) ----
-const ARTE = {
-  portatil(cor, o = {}) {
-    const id = "g" + (++_uid), w = o.tela || 200, x0 = 200 - w / 2;
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, rrect(16, 70, 368, 160, 44), mix(cor, "#fff", .3), mix(cor, "#000", .55))}
-    <rect x="${x0}" y="88" width="${w}" height="124" rx="10" fill="#080c1a" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
-    <rect x="${x0 + 8}" y="96" width="${w - 16}" height="108" rx="6" fill="${mix(cor, "#9fd8ff", .5)}" opacity=".9"/>
-    <polygon points="${x0 + 8},96 ${x0 + w * .55},96 ${x0 + 8},${96 + 108 * .7}" fill="#fff" opacity=".18"/>
-    ${dpad(x0 / 2 + 22, 150, 1)}${bolinha(400 - x0 / 2 - 22 + 10, 128, 10, mix(cor, "#fff", .75))}${bolinha(400 - x0 / 2 - 22 - 12, 150, 10, mix(cor, "#fff", .75))}${bolinha(400 - x0 / 2 - 22 + 32, 150, 10, mix(cor, "#fff", .75))}${bolinha(400 - x0 / 2 - 22 + 10, 172, 10, mix(cor, "#fff", .75))}
-    ${pilula(x0 / 2 + 30, 205, 26, 7)}${pilula(400 - x0 / 2 - 30, 205, 26, 7)}</svg>`;
+const ICONE = {
+  portatil(o = {}) {
+    const w = o.tela || 200, x0 = 200 - w / 2, cx = x0 / 2 + 18, dx = 400 - cx;
+    return svg(L.p(rr(18, 66, 364, 168, 46)) + L.rect(x0, 88, w, 124, 12) + L.rect(x0 + 12, 100, w - 24, 100, 6) +
+      L.cruz(cx + 2, 150, 1) + L.cir(dx, 128, 9) + L.cir(dx - 22, 150, 9) + L.cir(dx + 22, 150, 9) + L.cir(dx, 172, 9) +
+      L.pill(cx, 208, 24, 7) + L.pill(dx, 208, 24, 7));
   },
-  gameboy(cor) {
-    const id = "g" + (++_uid);
-    const d = "M126 14H274Q292 14 292 32V236Q292 262 270 282Q262 290 244 290H126Q108 290 108 272V32Q108 14 126 14Z";
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, d, mix(cor, "#fff", .55), mix(cor, "#000", .2))}
-    <rect x="124" y="30" width="152" height="112" rx="10" fill="#2a2f45"/>
-    <rect x="140" y="44" width="120" height="84" rx="4" fill="${mix(cor, "#e8f5c0", .7)}"/>
-    <polygon points="140,44 205,44 140,100" fill="#fff" opacity=".2"/>
-    ${dpad(158, 196, .95, "#1c2036")}${bolinha(250, 186, 13, "#a3304d")}${bolinha(222, 204, 13, "#a3304d")}
-    ${pilula(172, 262, 26, 8, "#5b6178", -20)}${pilula(204, 262, 26, 8, "#5b6178", -20)}</svg>`;
+  gameboy() {
+    return svg(L.p("M126 14H274Q292 14 292 32V236Q292 262 270 282Q262 290 244 290H126Q108 290 108 272V32Q108 14 126 14Z") +
+      L.rect(124, 30, 152, 112, 12) + L.rect(142, 46, 116, 80, 5) + L.cruz(160, 196, .95) + L.cir(250, 186, 14) + L.cir(222, 206, 14) +
+      L.pill(172, 262, 26, 8, -20) + L.pill(204, 262, 26, 8, -20));
   },
-  snes(cor) {
-    const id = "g" + (++_uid);
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, rrect(30, 96, 340, 118, 58), mix(cor, "#fff", .6), mix(cor, "#000", .15))}
-    <rect x="150" y="128" width="100" height="56" rx="28" fill="${mix(cor, "#000", .25)}" opacity=".35"/>
-    ${dpad(96, 155, 1)}${bolinha(304, 128, 12, "#d1423b")}${bolinha(280, 154, 12, "#e0b030")}${bolinha(328, 154, 12, "#2f8f55")}${bolinha(304, 180, 12, "#3a63d1")}
-    ${pilula(186, 176, 24, 8, "#59607a", -25)}${pilula(216, 176, 24, 8, "#59607a", -25)}</svg>`;
+  snes() {
+    return svg(L.p(rr(30, 96, 340, 118, 58)) + L.cruz(96, 155, 1) + L.cir(304, 128, 12) + L.cir(280, 154, 12) + L.cir(328, 154, 12) + L.cir(304, 180, 12) +
+      L.pill(186, 178, 26, 8, -25) + L.pill(216, 178, 26, 8, -25));
   },
-  nes(cor) {
-    const id = "g" + (++_uid);
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, rrect(34, 92, 332, 122, 12), "#e2e2e8", "#a9abb8")}
-    <rect x="48" y="106" width="304" height="94" rx="6" fill="#20232f"/>
-    ${dpad(94, 152, 1, "#0a0c14")}<rect x="140" y="122" width="62" height="12" rx="3" fill="#b8bac8"/>
-    ${pilula(160, 172, 34, 11, "#6b6f85")}${pilula(206, 172, 34, 11, "#6b6f85")}
-    ${bolinha(272, 168, 17, cor)}${bolinha(322, 168, 17, cor)}</svg>`;
+  nes() {
+    return svg(L.rect(34, 92, 332, 122, 12) + L.rect(50, 108, 300, 90, 6) + L.cruz(94, 152, 1) + L.pill(170, 134, 60, 10) + L.pill(160, 172, 36, 11) + L.pill(206, 172, 36, 11) + L.cir(272, 168, 17) + L.cir(322, 168, 17));
   },
-  megadrive(cor) {
-    const id = "g" + (++_uid);
-    const d = "M40 120Q40 96 70 92Q200 68 330 92Q360 96 360 120Q356 200 316 214Q200 236 84 214Q44 200 40 120Z";
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, d, "#555a73", "#14172a")}
-    ${dpad(96, 146, 1, "#05070f")}${bolinha(248, 160, 15, "#2a2f49")}${bolinha(286, 150, 15, "#2a2f49")}${bolinha(324, 140, 15, "#2a2f49")}
-    ${pilula(190, 120, 34, 8, "#8d93ae")}</svg>`;
+  megadrive() {
+    return svg(L.p("M40 120Q40 96 70 92Q200 68 330 92Q360 96 360 120Q356 200 316 214Q200 236 84 214Q44 200 40 120Z") +
+      L.cruz(98, 148, 1) + L.cir(248, 162, 15) + L.cir(286, 152, 15) + L.cir(324, 142, 15) + L.pill(190, 118, 36, 8));
   },
-  psx(cor) {
-    const id = "g" + (++_uid);
-    const d = "M62 112Q62 82 100 82H300Q338 82 338 112L368 214Q374 256 336 256Q306 256 298 222L290 192H110L102 222Q94 256 64 256Q26 256 32 214Z";
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, d, mix(cor, "#fff", .5), mix(cor, "#000", .2))}
-    ${dpad(98, 134, .95, "#161a2c")}${bolinha(302, 112, 10, "#3fae7a")}${bolinha(282, 134, 10, "#4b7ad6")}${bolinha(322, 134, 10, "#d6504b")}${bolinha(302, 156, 10, "#c46fb4")}
-    ${pilula(186, 124, 22, 7, "#4d5370")}${pilula(214, 124, 22, 7, "#4d5370")}
-    <circle cx="152" cy="206" r="20" fill="#171b2e"/><circle cx="152" cy="206" r="11" fill="#2c3252"/><circle cx="248" cy="206" r="20" fill="#171b2e"/><circle cx="248" cy="206" r="11" fill="#2c3252"/></svg>`;
+  psx() {
+    return svg(L.p("M62 112Q62 82 100 82H300Q338 82 338 112L368 214Q374 256 336 256Q306 256 298 222L290 192H110L102 222Q94 256 64 256Q26 256 32 214Z") +
+      L.cruz(98, 134, .95) + L.cir(302, 110, 10) + L.cir(280, 134, 10) + L.cir(324, 134, 10) + L.cir(302, 158, 10) +
+      L.pill(186, 124, 22, 7) + L.pill(214, 124, 22, 7) + L.cir(152, 208, 20) + L.cir(248, 208, 20));
   },
-  n64(cor) {
-    const id = "g" + (++_uid);
-    const d = "M44 112Q44 84 74 84H326Q356 84 356 112V150Q356 168 344 176L338 262Q336 280 318 280Q300 280 298 262L296 214H236V262Q236 284 200 284Q164 284 164 262V214H104L102 262Q100 280 82 280Q64 280 62 262L56 176Q44 168 44 150Z";
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, d, mix(cor, "#fff", .45), mix(cor, "#000", .3))}
-    ${dpad(96, 136, .9, "#14182b")}<circle cx="200" cy="142" r="24" fill="#14182b"/><circle cx="200" cy="142" r="13" fill="#3a4064"/>
-    ${bolinha(300, 120, 8, "#e6c13a")}${bolinha(322, 138, 8, "#e6c13a")}${bolinha(278, 138, 8, "#e6c13a")}${bolinha(300, 156, 8, "#e6c13a")}
-    ${bolinha(262, 176, 11, "#3a63d1")}${bolinha(292, 186, 11, "#2f8f55")}${bolinha(228, 108, 6, "#d1423b")}</svg>`;
+  n64() {
+    return svg(L.p("M44 112Q44 84 74 84H326Q356 84 356 112V150Q356 168 344 176L338 262Q336 280 318 280Q300 280 298 262L296 214H236V262Q236 284 200 284Q164 284 164 262V214H104L102 262Q100 280 82 280Q64 280 62 262L56 176Q44 168 44 150Z") +
+      L.cruz(96, 138, .9) + L.cir(200, 144, 24) + L.cir(300, 120, 8) + L.cir(322, 138, 8) + L.cir(278, 138, 8) + L.cir(300, 156, 8) + L.cir(262, 178, 11) + L.cir(292, 188, 11));
   },
-  pce(cor) {
-    const id = "g" + (++_uid);
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, rrect(86, 96, 228, 120, 16), "#e8e8ee", mix(cor, "#000", .1))}
-    <rect x="98" y="108" width="204" height="96" rx="8" fill="#1e2233"/>
-    ${dpad(140, 156, 1, "#070912")}${bolinha(250, 168, 15, cor)}${bolinha(282, 148, 15, cor)}${pilula(194, 130, 26, 8, "#7b809a")}${pilula(194, 176, 26, 8, "#7b809a")}</svg>`;
+  pce() {
+    return svg(L.p(rr(86, 94, 228, 124, 18)) + L.rect(100, 108, 200, 96, 8) + L.cruz(142, 156, 1) + L.cir(250, 170, 15) + L.cir(282, 148, 15) + L.pill(196, 130, 26, 8) + L.pill(196, 178, 26, 8));
   },
-  arcade(cor) {
-    const id = "g" + (++_uid);
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, rrect(26, 96, 348, 128, 16), "#3a3f5c", "#10132a")}
-    <circle cx="112" cy="160" r="32" fill="#06080f"/><rect x="106" y="114" width="12" height="46" rx="5" fill="#9aa0bb"/><circle cx="112" cy="112" r="20" fill="${cor}"/><circle cx="105" cy="105" r="7" fill="#fff" opacity=".3"/>
-    ${[0, 1, 2].map(i => bolinha(208 + i * 44, 140 - i * 4, 15, ["#d1423b", "#e6b130", "#3a8fd1"][i])).join("")}
-    ${[0, 1, 2].map(i => bolinha(208 + i * 44, 184 - i * 4, 15, ["#2f8f55", "#c46fb4", "#e8e8ee"][i])).join("")}</svg>`;
+  arcade() {
+    return svg(L.p(rr(26, 96, 348, 130, 16)) + L.cir(112, 168, 30) + L.p("M112 168V122") + L.cir(112, 112, 20) +
+      [0, 1, 2].map(i => L.cir(208 + i * 44, 142 - i * 4, 15)).join("") + [0, 1, 2].map(i => L.cir(208 + i * 44, 186 - i * 4, 15)).join(""));
   },
-  janela(cor) {
-    const id = "g" + (++_uid);
-    return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${corpo(id, rrect(44, 52, 312, 196, 18), mix(cor, "#fff", .25), mix(cor, "#000", .6))}
-    <rect x="44" y="52" width="312" height="34" rx="18" fill="#000" opacity=".25"/>
-    <circle cx="72" cy="69" r="6" fill="#ff6b6b"/><circle cx="92" cy="69" r="6" fill="#ffd166"/><circle cx="112" cy="69" r="6" fill="#4be08a"/>
-    <polygon points="178,116 178,208 256,162" fill="#fff" opacity=".92"/>
-    <rect x="276" y="116" width="62" height="38" rx="8" fill="#fff" opacity=".18"/><rect x="276" y="168" width="62" height="38" rx="8" fill="#fff" opacity=".18"/>
-    <rect x="62" y="116" width="92" height="38" rx="8" fill="#fff" opacity=".18"/><rect x="62" y="168" width="92" height="38" rx="8" fill="#fff" opacity=".18"/></svg>`;
+  janela() {
+    return svg(L.p(rr(44, 50, 312, 200, 20)) + L.p("M44 92H356") + L.dot(72, 71, 6) + L.dot(94, 71, 6) + L.dot(116, 71, 6) +
+      L.p("M176 126V214L254 170Z") + L.rect(276, 120, 62, 44, 10) + L.rect(276, 176, 62, 44, 10) + L.rect(62, 120, 92, 44, 10) + L.rect(62, 176, 92, 44, 10));
   }
 };
-function arteSistema(s) {
-  const f = ARTE[s.arte] || ARTE.pad;
-  return f(s.cor, s.opts || {});
-}
+function arteSistema(s) { return (ICONE[s.arte] || ICONE.snes)(s.opts || {}); }
 
-// ---- capas dos jogos: arte procedural gerada a partir do nome ----
+// ---- capas dos jogos: arte procedural a partir do nome ----
+let _uid = 0;
 function sementeDe(nome) { let h = 2166136261; for (let i = 0; i < nome.length; i++) { h ^= nome.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function prng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function hsl(h, s, l) { return `hsl(${Math.round(h) % 360} ${s}% ${l}%)`; }
+function hsl(h, s, l) { return `hsl(${Math.round(((h % 360) + 360) % 360)} ${s}% ${l}%)`; }
 function capaJogo(nome) {
   const r = prng(sementeDe(nome)), h = r() * 360, id = "c" + (++_uid);
-  const esquema = Math.floor(r() * 4);
-  const h2 = [h + 35, h + 150, h - 40, h + 180][esquema];
+  const h2 = h + [30, 150, -35, 180, 60][Math.floor(r() * 5)];
+  const motivo = Math.floor(r() * 5);
   let f = "";
-  const n = 4 + Math.floor(r() * 3);
-  for (let i = 0; i < n; i++) {
-    const t = Math.floor(r() * 5), cx = r() * 300, cy = r() * 400, sz = 50 + r() * 190, op = .12 + r() * .35;
-    const cor = r() < .5 ? hsl(h2, 80, 62 + r() * 20) : "#fff";
-    if (t === 0) f += `<circle cx="${cx}" cy="${cy}" r="${sz / 2}" fill="${cor}" opacity="${op}"/>`;
-    else if (t === 1) f += `<circle cx="${cx}" cy="${cy}" r="${sz / 2}" fill="none" stroke="${cor}" stroke-width="${4 + r() * 10}" opacity="${op + .1}"/>`;
-    else if (t === 2) f += `<polygon points="${cx},${cy - sz / 2} ${cx + sz / 2},${cy + sz / 2} ${cx - sz / 2},${cy + sz / 2}" fill="${cor}" opacity="${op}"/>`;
-    else if (t === 3) f += `<rect x="${cx - sz / 2}" y="${cy - sz / 5}" width="${sz}" height="${sz / 2.5}" rx="${sz / 5}" fill="${cor}" opacity="${op}" transform="rotate(${Math.round(r() * 120 - 60)} ${cx} ${cy})"/>`;
-    else f += `<path d="M${cx - sz / 2} ${cy}Q${cx} ${cy - sz / 1.5} ${cx + sz / 2} ${cy}Q${cx} ${cy + sz / 1.5} ${cx - sz / 2} ${cy}" fill="${cor}" opacity="${op}"/>`;
+  if (motivo === 0) { // sol grande + horizonte
+    f = `<circle cx="150" cy="${150 + r() * 60}" r="${95 + r() * 40}" fill="${hsl(h2, 90, 66)}" opacity=".9"/>` + `<rect y="270" width="300" height="130" fill="#000" opacity=".35"/>`;
+  } else if (motivo === 1) { // faixas diagonais
+    for (let i = 0; i < 4; i++) f += `<polygon points="${-40 + i * 90},400 ${40 + i * 90},400 ${240 + i * 90},0 ${160 + i * 90},0" fill="${i % 2 ? hsl(h2, 80, 60) : "#fff"}" opacity="${i % 2 ? .55 : .14}"/>`;
+  } else if (motivo === 2) { // anéis concêntricos
+    const cx = 60 + r() * 180, cy = 90 + r() * 120;
+    for (let i = 5; i >= 1; i--) f += `<circle cx="${cx}" cy="${cy}" r="${i * 38}" fill="none" stroke="${i % 2 ? "#fff" : hsl(h2, 85, 65)}" stroke-width="${6 + i}" opacity="${.14 + i * .05}"/>`;
+  } else if (motivo === 3) { // triângulos
+    f = `<polygon points="150,40 290,300 10,300" fill="${hsl(h2, 85, 62)}" opacity=".8"/><polygon points="150,120 230,300 70,300" fill="#000" opacity=".28"/><circle cx="${60 + r() * 180}" cy="${60 + r() * 40}" r="22" fill="#fff" opacity=".85"/>`;
+  } else { // grade de pontos + bloco
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 6; x++) f += `<circle cx="${25 + x * 50}" cy="${30 + y * 36}" r="${2 + ((x * 7 + y * 3 + Math.floor(h)) % 5)}" fill="#fff" opacity=".28"/>`;
+    f += `<rect x="40" y="${100 + r() * 80}" width="220" height="90" rx="${r() * 45}" fill="${hsl(h2, 85, 62)}" opacity=".85"/>`;
   }
-  const faixa = `<polygon points="0,${240 + r() * 60} 300,${150 + r() * 80} 300,400 0,400" fill="#000" opacity=".28"/>`;
-  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hsl(h, 70, 52)}"/><stop offset="1" stop-color="${hsl(h2, 65, 22)}"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>${f}${faixa}</svg>`;
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="${hsl(h, 75, 50)}"/><stop offset="1" stop-color="${hsl(h + 20, 70, 16)}"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>${f}</svg>`;
 }
