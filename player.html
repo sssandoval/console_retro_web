@@ -27,6 +27,14 @@
     window.EJS_startOnLoaded = true;
     window.EJS_color = "#ffb02e";
     window.EJS_language = "pt-BR";
+    if (rom.core === "psp") {
+      // gráficos melhores por padrão (o que você mudar no menu de ajustes tem prioridade)
+      window.EJS_defaultOptions = {
+        "ppsspp_internal_resolution": "1440x816",
+        "ppsspp_texture_anisotropic_filtering": "16x",
+        "ppsspp_texture_filtering": "auto max quality"
+      };
+    }
     const s = document.createElement("script");
     s.src = "ejs/loader.js";
     document.body.appendChild(s);
