@@ -122,3 +122,29 @@ body.jogando #topbar,body.jogando #rodape,body.jogando #bg{display:none}
   .acoes .btn{padding:9px 14px}.painel-topo{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* fotos reais dos consoles */
+.tile .foto{display:none;position:absolute;inset:0;background:radial-gradient(120% 100% at 30% 15%,#fff,#cdd5ea)}
+.tile.tem-foto .foto{display:block}
+.tile.tem-foto .ico{display:none}
+.tile .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12%;mix-blend-mode:multiply}
+.tile.tem-foto{border-color:rgba(255,255,255,.25)}
+.tile.tem-foto .nome{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:1}
+.tile.tem-foto .nome::before{content:"";position:absolute;left:0;right:0;bottom:-12px;height:64px;background:linear-gradient(transparent,rgba(5,8,20,.82));z-index:-1}
+.tile.tem-foto:not(.foco) .foto{opacity:.72}
+.palco{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;
+  background:radial-gradient(110% 90% at 30% 10%,#fff 0%,color-mix(in srgb,var(--acc) 22%,#dfe5f5) 100%);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:multiply}
+.palco .credito{position:absolute;right:16px;bottom:10px;font-size:11px;color:#56607f}
+#hero-arte:has(.palco)::before{display:none}
+#hero-arte:has(.palco) svg{animation:none}
+#hero-arte .palco{animation:flutua 8s ease-in-out infinite alternate}
+
+/* capas reais dos jogos */
+.card .real{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:#0b0f20}
+.card.tem-capa .real{opacity:1}
+.card .real img{position:absolute;inset:0;width:100%;height:100%}
+.card .real .fundo{object-fit:cover;filter:blur(18px) brightness(.7);transform:scale(1.2)}
+.card .real .frente{object-fit:contain}
+.card.tem-capa .info{opacity:0;transition:opacity .2s}
+.card.tem-capa.foco .info{opacity:1}

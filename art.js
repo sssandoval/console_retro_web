@@ -87,3 +87,67 @@ function capaJogo(nome) {
   }
   return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="${hsl(h, 75, 50)}"/><stop offset="1" stop-color="${hsl(h + 20, 70, 16)}"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>${f}</svg>`;
 }
+
+// ---- fotos reais dos consoles (Wikimedia Commons, fotos de Evan-Amos: domínio público ou CC BY-SA 3.0) ----
+const FOTOS = {
+ "psp": {
+  "arq": "PSP-2000-trans.png",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/PSP-2000-trans.png/640px-PSP-2000-trans.png",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/PSP-2000-trans.png/1024px-PSP-2000-trans.png",
+  "pag": "https://commons.wikimedia.org/wiki/File:PSP-2000-trans.png"
+ },
+ "psx": {
+  "arq": "PlayStation-SCPH-1000-with-Controller.png",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/640px-PlayStation-SCPH-1000-with-Controller.png",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/1024px-PlayStation-SCPH-1000-with-Controller.png",
+  "pag": "https://commons.wikimedia.org/wiki/File:PlayStation-SCPH-1000-with-Controller.png"
+ },
+ "n64": {
+  "arq": "N64-Console-Set.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/N64-Console-Set.jpg/640px-N64-Console-Set.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/N64-Console-Set.jpg/1024px-N64-Console-Set.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:N64-Console-Set.jpg"
+ },
+ "snes": {
+  "arq": "SNES-Mod1-Console-Set.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/SNES-Mod1-Console-Set.jpg/640px-SNES-Mod1-Console-Set.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/SNES-Mod1-Console-Set.jpg/1024px-SNES-Mod1-Console-Set.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.jpg"
+ },
+ "nes": {
+  "arq": "NES-101-Console-Set.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/NES-101-Console-Set.jpg/640px-NES-101-Console-Set.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/NES-101-Console-Set.jpg/1024px-NES-101-Console-Set.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:NES-101-Console-Set.jpg"
+ },
+ "gba": {
+  "arq": "Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg/640px-Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg/1024px-Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg"
+ },
+ "gb": {
+  "arq": "Game-Boy-Original.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Game-Boy-Original.jpg/640px-Game-Boy-Original.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Game-Boy-Original.jpg/1024px-Game-Boy-Original.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg"
+ },
+ "md": {
+  "arq": "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Sega-Mega-Drive-JP-Mk1-Console-Set.jpg/640px-Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Sega-Mega-Drive-JP-Mk1-Console-Set.jpg/1024px-Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"
+ },
+ "pce": {
+  "arq": "PC-Engine-Console-Set.jpg",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/PC-Engine-Console-Set.jpg/640px-PC-Engine-Console-Set.jpg",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/PC-Engine-Console-Set.jpg/1024px-PC-Engine-Console-Set.jpg",
+  "pag": "https://commons.wikimedia.org/wiki/File:PC-Engine-Console-Set.jpg"
+ },
+ "arcade": {
+  "arq": "Neo-Geo-AES-Console-Set.png",
+  "p": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Neo-Geo-AES-Console-Set.png/640px-Neo-Geo-AES-Console-Set.png",
+  "g": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Neo-Geo-AES-Console-Set.png/1024px-Neo-Geo-AES-Console-Set.png",
+  "pag": "https://commons.wikimedia.org/wiki/File:Neo-Geo-AES-Console-Set.png"
+ }
+};

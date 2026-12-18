@@ -89,17 +89,28 @@ const car = $("#carrossel");
 SISTEMAS.forEach((s, i) => {
   const d = document.createElement("div");
   d.className = "tile"; d.style.setProperty("--c", s.cor);
-  d.innerHTML = arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
+  const foto = FOTOS[s.id];
+  d.innerHTML = (foto ? `<div class="foto"><img src="${foto.p}" alt="" crossorigin="anonymous" decoding="async"></div>` : "") + arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
+  if (foto) {
+    d.classList.add("tem-foto");
+    d.querySelector("img").addEventListener("error", () => d.classList.remove("tem-foto"));
+  }
   d.addEventListener("click", () => { idxHome = i; focoHome(); abrirSistema(); });
   car.appendChild(d);
 });
 function s0() { return SISTEMAS[idxHome]; }
+function heroConteudo(hero, s) {
+  const foto = FOTOS[s.id];
+  if (!foto) { hero.innerHTML = arteSistema(s); return; }
+  hero.innerHTML = `<div class="palco"><img src="${foto.g}" alt="${s.nome}" crossorigin="anonymous" decoding="async"><small class="credito">Foto: Evan-Amos · Wikimedia Commons</small></div>`;
+  hero.querySelector("img").addEventListener("error", () => { hero.innerHTML = arteSistema(s); });
+}
 function focoHome() {
   [...car.children].forEach((t, i) => t.classList.toggle("foco", i === idxHome));
   car.scrollTo({ left: idxHome * 124, behavior: "smooth" });
   const hero = $("#hero-arte");
   if (hero.dataset.id !== s0().id) {
-    hero.dataset.id = s0().id; hero.innerHTML = arteSistema(s0());
+    hero.dataset.id = s0().id; heroConteudo(hero, s0());
     hero.classList.remove("troca"); void hero.offsetWidth; hero.classList.add("troca");
   }
   const s = SISTEMAS[idxHome];
@@ -146,8 +157,9 @@ function renderLista() {
   listaVisivel.forEach((f, i) => {
     const li = document.createElement("li");
     li.className = "card"; li.style.setProperty("--h", matiz(f.name));
-    li.innerHTML = '<div class="capa"></div><div class="info"><div class="tit"></div><div class="meta"></div></div>';
+    li.innerHTML = '<div class="capa"></div><div class="real"></div><div class="info"><div class="tit"></div><div class="meta"></div></div>';
     li.querySelector(".capa").innerHTML = capaJogo(f.name);
+    observaCapa(li, sisAtual.id, f.name, ul);
     li.querySelector(".tit").textContent = limpo(f.name);
     li.querySelector(".meta").textContent = "." + ext(f.name) + " · " + tamanho(f.size);
     li.addEventListener("click", () => { idxLista = i; focoLista(); jogar(sisAtual, f); });
