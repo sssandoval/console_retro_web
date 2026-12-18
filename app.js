@@ -26,7 +26,7 @@ const SISTEMAS = [
     desc: "Fliperama (FinalBurn Neo). O .zip precisa ser o set correto do jogo, sem descompactar." },
   { id: "pce", nome: "PC Engine", sigla: "PCE", core: "pce", cor: "#b5398a", ext: ["pce", "sgx", "chd", "cue", ...ZIPS],
     desc: "PC Engine / TurboGrafx-16." },
-  { id: "ports", nome: "Ports", sigla: "PORT", cor: "#0f8f8f", especial: true,
+  { id: "ports", nome: "Ports", sigla: "PORT", cor: "#0b7a7a", especial: true,
     desc: "Jogos que têm versão web (HTML5 ou WebAssembly). Os ports nativos do R36S não rodam no navegador." }
 ];
 
@@ -79,7 +79,7 @@ function mostrar(nome) {
   for (const k in views) views[k].classList.toggle("ativo", k === nome);
   document.body.classList.toggle("jogando", nome === "player");
   $("#titulo-tela").textContent = nome === "home" ? "Sistemas" : nome === "sistema" ? sisAtual.nome : nome === "ports" ? "Ports" : "Jogando";
-  if (nome !== "player") document.documentElement.style.setProperty("--acc", nome === "ports" ? "#0f8f8f" : (nome === "sistema" ? sisAtual.cor : SISTEMAS[idxHome].cor));
+  if (nome !== "player") document.documentElement.style.setProperty("--acc", nome === "ports" ? "#0b7a7a" : (nome === "sistema" ? sisAtual.cor : SISTEMAS[idxHome].cor));
 }
 setInterval(relogio, 20000); relogio();
 function relogio() { $("#relogio").textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
