@@ -90,20 +90,31 @@ SISTEMAS.forEach((s, i) => {
   const d = document.createElement("div");
   d.className = "tile"; d.style.setProperty("--c", s.cor);
   const foto = FOTOS[s.id];
-  d.innerHTML = (foto ? `<div class="foto"><img src="${foto.p}" alt="" crossorigin="anonymous" decoding="async"></div>` : "") + arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
+  d.innerHTML = (foto ? `<div class="foto"><img alt="" crossorigin="anonymous" decoding="async"></div>` : "") + arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
   if (foto) {
     d.classList.add("tem-foto");
-    d.querySelector("img").addEventListener("error", () => d.classList.remove("tem-foto"));
+    const im = d.querySelector("img");
+    im.addEventListener("falhou", () => d.classList.remove("tem-foto"));
+    imgComFallback(im, foto, false);
   }
   d.addEventListener("click", () => { idxHome = i; focoHome(); abrirSistema(); });
   car.appendChild(d);
 });
 function s0() { return SISTEMAS[idxHome]; }
+function imgComFallback(img, foto, grande) {
+  const w = grande ? 1024 : 640;
+  const fontes = [grande ? foto.g : foto.p, `https://commons.wikimedia.org/wiki/Special:FilePath/${foto.arq}?width=${w}`];
+  let i = 0;
+  img.addEventListener("error", () => { if (++i < fontes.length) img.src = fontes[i]; else img.dispatchEvent(new Event("falhou")); });
+  img.src = fontes[0];
+}
 function heroConteudo(hero, s) {
   const foto = FOTOS[s.id];
   if (!foto) { hero.innerHTML = arteSistema(s); return; }
-  hero.innerHTML = `<div class="palco"><img src="${foto.g}" alt="${s.nome}" crossorigin="anonymous" decoding="async"><small class="credito">Foto: Evan-Amos · Wikimedia Commons</small></div>`;
-  hero.querySelector("img").addEventListener("error", () => { hero.innerHTML = arteSistema(s); });
+  hero.innerHTML = `<div class="palco"><img alt="${s.nome}" crossorigin="anonymous" decoding="async"><small class="credito">Foto: Evan-Amos · Wikimedia Commons</small></div>`;
+  const im = hero.querySelector("img");
+  im.addEventListener("falhou", () => { hero.innerHTML = arteSistema(s); });
+  imgComFallback(im, foto, true);
 }
 function focoHome() {
   [...car.children].forEach((t, i) => t.classList.toggle("foco", i === idxHome));
