@@ -90,7 +90,7 @@ SISTEMAS.forEach((s, i) => {
   const d = document.createElement("div");
   d.className = "tile"; d.style.setProperty("--c", s.cor);
   const foto = FOTOS[s.id];
-  d.innerHTML = (foto ? `<div class="foto"><img alt="" crossorigin="anonymous" decoding="async"></div>` : "") + arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
+  d.innerHTML = (foto ? `<div class="foto"><img alt="" decoding="async"></div>` : "") + arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
   if (foto) {
     d.classList.add("tem-foto");
     const im = d.querySelector("img");
@@ -102,8 +102,8 @@ SISTEMAS.forEach((s, i) => {
 });
 function s0() { return SISTEMAS[idxHome]; }
 function imgComFallback(img, foto, grande) {
-  const w = grande ? 1024 : 640;
-  const fontes = [grande ? foto.g : foto.p, `https://commons.wikimedia.org/wiki/Special:FilePath/${foto.arq}?width=${w}`];
+  const w = grande ? 960 : 500;
+  const fontes = [grande ? foto.g : foto.p, grande ? foto.p : foto.g, `https://commons.wikimedia.org/wiki/Special:FilePath/${foto.arq}?width=${w}`];
   let i = 0;
   img.addEventListener("error", () => { if (++i < fontes.length) img.src = fontes[i]; else img.dispatchEvent(new Event("falhou")); });
   img.src = fontes[0];
@@ -111,7 +111,7 @@ function imgComFallback(img, foto, grande) {
 function heroConteudo(hero, s) {
   const foto = FOTOS[s.id];
   if (!foto) { hero.innerHTML = arteSistema(s); return; }
-  hero.innerHTML = `<div class="palco"><img alt="${s.nome}" crossorigin="anonymous" decoding="async"><small class="credito">Foto: Evan-Amos · Wikimedia Commons</small></div>`;
+  hero.innerHTML = `<div class="palco"><img alt="${s.nome}" decoding="async"><small class="credito">Foto: Evan-Amos · Wikimedia Commons</small></div>`;
   const im = hero.querySelector("img");
   im.addEventListener("falhou", () => { hero.innerHTML = arteSistema(s); });
   imgComFallback(im, foto, true);
