@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>RetroConsole Web</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,11 +21,14 @@
 
   <!-- HOME -->
   <main id="view-home" class="view ativo">
-    <div id="carrossel" tabindex="-1"></div>
-    <div id="home-info">
-      <h2 id="home-nome"></h2>
-      <p id="home-desc"></p>
-      <div id="home-chips"><span id="home-count" class="chip"></span><span id="home-ext" class="chip"></span></div>
+    <div id="hero-arte" aria-hidden="true"></div>
+    <div id="home-bloco">
+      <div id="home-info">
+        <h2 id="home-nome"></h2>
+        <p id="home-desc"></p>
+        <div id="home-chips"><button id="home-abrir" class="btn primario" type="button">Abrir biblioteca</button><span id="home-count" class="chip"></span><span id="home-ext" class="chip"></span></div>
+      </div>
+      <div id="carrossel" tabindex="-1"></div>
     </div>
   </main>
 
@@ -89,6 +93,7 @@
   </footer>
 </div>
 <div id="drop"><div>Solte o jogo aqui</div></div>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

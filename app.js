@@ -2,31 +2,31 @@
 // ---------- Sistemas ----------
 const ZIPS = ["zip", "7z"];
 const SISTEMAS = [
-  { id: "psp", nome: "PSP", sigla: "PSP", core: "psp", cor: "#2b5fd9", threads: true,
+  { id: "psp", arte: "portatil", opts: { tela: 236 }, nome: "PSP", sigla: "PSP", core: "psp", cor: "#2b5fd9", threads: true,
     ext: ["iso", "cso", "pbp", ...ZIPS],
     desc: "PlayStation Portable. É o mais pesado: precisa de PC razoável e do servidor com os cabeçalhos certos (Iniciar.bat já faz isso).",
     aviso: "PSP roda por emulação em WebAssembly e exige um PC com boa GPU. Em celular fraco, vai travar." },
-  { id: "psx", nome: "PlayStation", sigla: "PS1", core: "psx", cor: "#6a6f86",
+  { id: "psx", arte: "psx", nome: "PlayStation", sigla: "PS1", core: "psx", cor: "#6a6f86",
     ext: ["chd", "pbp", "iso", "img", "bin", "cue", "m3u", ...ZIPS],
     desc: "PlayStation 1. Prefira .chd, .pbp ou um .zip com o jogo, porque pares .cue + .bin separados não carregam bem no navegador.",
     aviso: "Para jogos com vários arquivos (.cue + .bin), compacte tudo num .zip e escolha o .zip." },
-  { id: "n64", nome: "Nintendo 64", sigla: "N64", core: "n64", cor: "#2fa05b", ext: ["z64", "n64", "v64", ...ZIPS],
+  { id: "n64", arte: "n64", nome: "Nintendo 64", sigla: "N64", core: "n64", cor: "#2fa05b", ext: ["z64", "n64", "v64", ...ZIPS],
     desc: "Nintendo 64. Alguns jogos pedem um PC mais forte." },
-  { id: "snes", nome: "Super Nintendo", sigla: "SNES", core: "snes", cor: "#8c5bd6", ext: ["sfc", "smc", "fig", "swc", ...ZIPS],
+  { id: "snes", arte: "snes", nome: "Super Nintendo", sigla: "SNES", core: "snes", cor: "#8c5bd6", ext: ["sfc", "smc", "fig", "swc", ...ZIPS],
     desc: "Super Nintendo / Super Famicom." },
-  { id: "nes", nome: "Nintendo 8 bits", sigla: "NES", core: "nes", cor: "#d1423b", ext: ["nes", "fds", "unf", "unif", ...ZIPS],
+  { id: "nes", arte: "nes", nome: "Nintendo 8 bits", sigla: "NES", core: "nes", cor: "#d1423b", ext: ["nes", "fds", "unf", "unif", ...ZIPS],
     desc: "Nintendinho / Famicom." },
-  { id: "gba", nome: "Game Boy Advance", sigla: "GBA", core: "gba", cor: "#5a4fcf", ext: ["gba", ...ZIPS],
+  { id: "gba", arte: "portatil", opts: { tela: 150 }, nome: "Game Boy Advance", sigla: "GBA", core: "gba", cor: "#5a4fcf", ext: ["gba", ...ZIPS],
     desc: "Game Boy Advance." },
-  { id: "gb", nome: "Game Boy / Color", sigla: "GB", core: "gb", cor: "#6c9a3a", ext: ["gb", "gbc", ...ZIPS],
+  { id: "gb", arte: "gameboy", nome: "Game Boy / Color", sigla: "GB", core: "gb", cor: "#6c9a3a", ext: ["gb", "gbc", ...ZIPS],
     desc: "Game Boy e Game Boy Color." },
-  { id: "md", nome: "Mega Drive", sigla: "MD", core: "segaMD", cor: "#1e1e1e", ext: ["md", "gen", "smd", "bin", ...ZIPS],
+  { id: "md", arte: "megadrive", nome: "Mega Drive", sigla: "MD", core: "segaMD", cor: "#1e1e1e", ext: ["md", "gen", "smd", "bin", ...ZIPS],
     desc: "Mega Drive / Genesis." },
-  { id: "arcade", nome: "Arcade", sigla: "ARC", core: "arcade", cor: "#c2570e", ext: ZIPS,
+  { id: "arcade", arte: "arcade", nome: "Arcade", sigla: "ARC", core: "arcade", cor: "#c2570e", ext: ZIPS,
     desc: "Fliperama (FinalBurn Neo). O .zip precisa ser o set correto do jogo, sem descompactar." },
-  { id: "pce", nome: "PC Engine", sigla: "PCE", core: "pce", cor: "#b5398a", ext: ["pce", "sgx", "chd", "cue", ...ZIPS],
+  { id: "pce", arte: "pce", nome: "PC Engine", sigla: "PCE", core: "pce", cor: "#b5398a", ext: ["pce", "sgx", "chd", "cue", ...ZIPS],
     desc: "PC Engine / TurboGrafx-16." },
-  { id: "ports", nome: "Ports", sigla: "PORT", cor: "#0b7a7a", especial: true,
+  { id: "ports", arte: "janela", nome: "Ports", sigla: "PORT", cor: "#0b7a7a", especial: true,
     desc: "Jogos que têm versão web (HTML5 ou WebAssembly). Os ports nativos do R36S não rodam no navegador." }
 ];
 
@@ -89,14 +89,19 @@ const car = $("#carrossel");
 SISTEMAS.forEach((s, i) => {
   const d = document.createElement("div");
   d.className = "tile"; d.style.setProperty("--c", s.cor);
-  d.innerHTML = `<div class="sigla">${s.sigla}</div><div class="sub">${s.nome}</div><div class="brilho"></div>`;
+  d.innerHTML = arteSistema(s) + `<div class="nome">${s.nome}</div><div class="brilho"></div>`;
   d.addEventListener("click", () => { idxHome = i; focoHome(); abrirSistema(); });
   car.appendChild(d);
 });
+function s0() { return SISTEMAS[idxHome]; }
 function focoHome() {
   [...car.children].forEach((t, i) => t.classList.toggle("foco", i === idxHome));
-  const t = car.children[idxHome];
-  car.scrollTo({ left: t.offsetLeft - car.clientWidth / 2 + t.offsetWidth / 2, behavior: "smooth" });
+  car.scrollTo({ left: idxHome * 130, behavior: "smooth" });
+  const hero = $("#hero-arte");
+  if (hero.dataset.id !== s0().id) {
+    hero.dataset.id = s0().id; hero.innerHTML = arteSistema(s0());
+    hero.classList.remove("troca"); void hero.offsetWidth; hero.classList.add("troca");
+  }
   const s = SISTEMAS[idxHome];
   $("#home-nome").textContent = s.nome;
   $("#home-desc").textContent = s.desc;
@@ -140,8 +145,8 @@ function renderLista() {
   listaVisivel.forEach((f, i) => {
     const li = document.createElement("li");
     li.className = "card"; li.style.setProperty("--h", matiz(f.name));
-    li.innerHTML = '<div class="ini"></div><div class="info"><div class="tit"></div><div class="meta"></div></div>';
-    li.querySelector(".ini").textContent = iniciais(f.name);
+    li.innerHTML = '<div class="capa"></div><div class="info"><div class="tit"></div><div class="meta"></div></div>';
+    li.querySelector(".capa").innerHTML = capaJogo(f.name);
     li.querySelector(".tit").textContent = limpo(f.name);
     li.querySelector(".meta").textContent = "." + ext(f.name) + " · " + tamanho(f.size);
     li.addEventListener("click", () => { idxLista = i; focoLista(); jogar(sisAtual, f); });
@@ -222,8 +227,8 @@ function renderPorts() {
   portsItens.forEach((p, i) => {
     const li = document.createElement("li");
     li.className = "card"; li.style.setProperty("--h", matiz(p.nome));
-    li.innerHTML = '<div class="ini"></div><div class="info"><div class="tit"></div><div class="meta"></div></div>';
-    li.querySelector(".ini").textContent = iniciais(p.nome);
+    li.innerHTML = '<div class="capa"></div><div class="info"><div class="tit"></div><div class="meta"></div></div>';
+    li.querySelector(".capa").innerHTML = capaJogo(p.nome);
     li.querySelector(".tit").textContent = p.nome;
     li.querySelector(".meta").textContent = p.tipo === "local" ? (p.descricao || "jogo local") : "abre em nova aba";
     li.addEventListener("click", () => { idxPorts = i; focoPorts(); abrirPort(p); });
@@ -315,4 +320,5 @@ function padStatus() {
 }
 addEventListener("gamepadconnected", padStatus); addEventListener("gamepaddisconnected", padStatus);
 padStatus();
+$("#home-abrir").addEventListener("click", () => { som.ok(); abrirSistema(); });
 focoHome();
